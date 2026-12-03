@@ -98,13 +98,13 @@ export const CASES = [
     result: "2.09 times the leads at 30.5 percent lower cost, in three months.",
   },
   {
-    href: "/case-studies#aldott-homes",
-    face: { src: "/clients/denes.jpg", alt: "Denes, Director of Aldott Homes.", width: 90, height: 90 },
-    kicker: "Case study · Aldott Homes",
-    title: "From zero to 385 leads a month",
+    href: "/case-studies#ticksafe",
+    face: { src: "/clients/ticksafe.png", alt: "Tick Safe and The Mozzie Team logo.", width: 300, height: 300 },
+    kicker: "Case study · Tick Safe & The Mozzie Team",
+    title: "Half the cost per enquiry",
     body:
-      "A new builder with a new website and no marketing. We built their Google Ads from scratch, aimed at people already looking for a builder, and kept tightening it month by month.",
-    result: "385 enquiries a month within six months, still growing.",
+      "Tick Safe was spending across several campaigns and paying too much for each enquiry. In September we relaunched their Google Ads as one focused campaign for people searching to get rid of ticks, with our own system watching the account.",
+    result: "Cost per enquiry down from $37 to $19, on less than half the ad spend.",
   },
 ];
 
@@ -172,7 +172,7 @@ const OFFER_STEPS = [
 ];
 
 /* The case cards that are about Google Ads results, for the offer-led layout. */
-const ADS_CASES = ["/case-studies#highline-sheds", "/case-studies#aldott-homes", "/case-studies#westcoast-hifi"];
+const ADS_CASES = ["/case-studies#highline-sheds", "/case-studies#ticksafe", "/case-studies#westcoast-hifi"];
 
 const IS_THIS_YOU = [
   {

@@ -12,7 +12,7 @@ import { metaFor, faqsFor } from "../lib/content";
 const DEFAULT_METADATA = {
   title: "Case studies",
   description:
-    "Real results for Australian businesses. WillShip, Highline Sheds, WestCoast HiFi, Aldott Homes and Progressive Car Sound: more leads, less wasted spend and every enquiry handled, on the same budget.",
+    "Real results for Australian businesses. WillShip, Highline Sheds, WestCoast HiFi, Tick Safe and Progressive Car Sound: more leads, less wasted spend and every enquiry handled, on the same budget.",
   alternates: { canonical: "/case-studies" },
 };
 
@@ -113,25 +113,23 @@ const CASES = [
     cite: "Michael, Director, WestCoast HiFi",
   },
   {
-    id: "aldott-homes",
-    client: "Aldott Homes",
-    face: { src: "/clients/denes.jpg", alt: "Denes, Director of Aldott Homes.", w: 90, h: 90 },
-    kicker: "Aldott Homes · Home building",
-    title: "From zero to 385 leads a month",
+    id: "ticksafe",
+    client: "Tick Safe & The Mozzie Team",
+    face: { src: "/clients/ticksafe.png", alt: "Tick Safe and The Mozzie Team logo.", w: 300, h: 300 },
+    kicker: "Tick Safe & The Mozzie Team · Tick and mosquito control",
+    title: "Half the cost per enquiry",
     body:
-      "A new builder with a new website and no marketing. We built their Google Ads from scratch, aimed at people already looking for a builder, and kept tightening it month by month.",
-    result: "385 leads a month within 6 months, from zero.",
+      "Tick Safe was spending across several campaigns and paying too much for each enquiry. In September we relaunched their Google Ads as one focused campaign, aimed at people searching to get rid of ticks.",
+    result: "Cost per enquiry down from $37 to $19, on less than half the ad spend.",
     challenge:
-      "Aldott Homes had a new website and no digital marketing. Every job came from word of mouth, in a competitive home building market. They needed a steady flow of enquiries, and they needed it quickly.",
+      "Tick Safe had Google Ads running across several campaigns: tick control, mosquito control, pets, display and video. The money was spread thin, few people who saw the ads clicked them, and each enquiry cost too much.",
     built:
-      "A Google Ads account built from scratch, aimed at people actively looking for a builder. A landing page for each campaign, made from Aldott’s own homes and words and matched to its ad. Then month by month: cut what did not convert, put more behind what did.",
+      "In September we relaunched the account around one focused search campaign for people looking to get rid of ticks, paused what wasn't paying its way, and set our own system to watch the account so drift is caught early.",
     results: [
-      { value: "385", label: "leads a month" },
-      { value: "0", label: "leads a month when we started" },
-      { value: "6", label: "months to get there" },
+      { value: "49%", label: "lower cost per enquiry, six months on six months" },
+      { value: "8.5%", label: "of people who saw the ads clicked them, up from 1.7%" },
+      { value: "56%", label: "less ad spend over the same six months" },
     ],
-    quote: "We are now constantly growing. Be prepared, it will take off quicker than you think.",
-    cite: "Denes, Director, Aldott Homes",
   },
   {
     id: "progressive-car-sound",

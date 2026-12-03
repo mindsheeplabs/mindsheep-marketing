@@ -76,7 +76,7 @@ const FROM_MONTH_TWO = [
   "A plain-words report every month: leads and cost per lead.",
 ];
 
-const PROOF = ["/case-studies#highline-sheds", "/case-studies#aldott-homes", "/case-studies#westcoast-hifi"];
+const PROOF = ["/case-studies#highline-sheds", "/case-studies#ticksafe", "/case-studies#westcoast-hifi"];
 
 export default function FreeGoogleAdsMonthPage() {
   const faqs = faqsFor("free-google-ads-month");
