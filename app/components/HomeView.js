@@ -101,10 +101,10 @@ export const CASES = [
     href: "/case-studies#ticksafe",
     face: { src: "/clients/ticksafe.png", alt: "Tick Safe and The Mozzie Team logo.", width: 300, height: 300 },
     kicker: "Case study · Tick Safe & The Mozzie Team",
-    title: "Half the cost per enquiry",
+    title: "Back from a broken website",
     body:
-      "Tick Safe was spending across several campaigns and paying too much for each enquiry. In September we relaunched their Google Ads as one focused campaign for people searching to get rid of ticks, with our own system watching the account.",
-    result: "Cost per enquiry down from $37 to $19, on less than half the ad spend.",
+      "A client of ours for years. After a spell with another provider, their site had been changed in ways that sent their Google rankings into a slide. They came back to us: we repaired the site and its search setup, then relaunched their Google Ads as one focused campaign.",
+    result: "Search clicks up from 275 a month to over 700. Ads cost per enquiry halved.",
   },
 ];
 
