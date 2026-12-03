@@ -117,9 +117,8 @@ export default function SmarterGoogleAdsPage() {
                 }}
               >
                 <p>
-                  <b>Aldott Homes:</b> zero to 385 leads a month in six months, from an account built
-                  from scratch.
-                </p>
+                  <b>Tick Safe:</b> cost per enquiry down from $37 to $19, on less than half the ad
+                  spend.</p>
                 <p>
                   <b>Highline Sheds:</b> 2.09 times the leads at 30.5 percent lower cost, in three
                   months.

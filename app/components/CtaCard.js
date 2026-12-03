@@ -12,6 +12,7 @@ import Image from "next/image";
  *  - body: one or two plain sentences
  *  - button: default "Book your free assessment"
  *  - face: { src, alt }  square photo, default /people/owner-cta.webp
+ *  - href: where the card goes; default /contact, which opens the booking dialog
  *
  * <CtaCard body="A free 30 minute look at your ads, your site and your content." />
  */
@@ -21,10 +22,11 @@ export default function CtaCard({
   body,
   button = "Book your free assessment",
   face = { src: "/people/owner-cta.webp", alt: "A business owner laughing, phone in hand." },
+  href,
 }) {
   return (
     <li className="case case--cta">
-      <a href="/contact" data-book>
+      <a href={href || "/contact"} data-book={href ? undefined : true}>
         <div className="case__body">
           <span className="case__kicker">{kicker}</span>
           <h3 className="case__t">{title}</h3>
