@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroPhotos from "../components/HeroPhotos";
 import Topbar from "../components/Topbar";
 import Ticks from "../components/Ticks";
 import Bit from "../components/Bit";
@@ -107,17 +107,7 @@ export default function FreeGoogleAdsMonthPage() {
                 We know we&apos;re good, so the first month is on us. You pay only your Google ad spend.
               </p>
             </div>
-            <figure className="hero__photo" data-reveal>
-              <Image
-                className="face face--1"
-                src="/people/owner-tradie.webp"
-                alt="A trades business owner at his office desk, smiling."
-                width={1024}
-                height={1280}
-                sizes="(min-width: 900px) 480px, 16px"
-                priority
-              />
-            </figure>
+            <HeroPhotos photos={[{ name: "owner-tradie", alt: "A trades business owner at his office desk, smiling." }]} />
           </div>
         </section>
 
