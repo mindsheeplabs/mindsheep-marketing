@@ -489,3 +489,21 @@ a.person__link:hover { border-color: var(--sc-accent); box-shadow: var(--sc-e2);
 .person__go { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); text-decoration: underline; text-decoration-color: var(--sc-accent); text-underline-offset: 0.18em; }
 a.person__link:hover .person__go { color: var(--sc-accent); }
 @media (max-width: 420px) { .person__link { grid-template-columns: 4.5rem 1fr; } .person__face { width: 4.5rem; height: 4.5rem; } }
+
+
+/* ------------------------------------------------------- free month offer --
+   The free first month of Google Ads (Dec 2026): the band on homepage A, the
+   light line under the hero, a three-card row, and the offer page's form. */
+.offer-band { background: var(--sc-accent); color: #FFFFFF; }
+.offer-band__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sc-3) var(--sc-5); flex-wrap: wrap; padding-block: var(--sc-3); }
+.offer-band p { margin: 0; font-size: var(--sc-t-base); }
+.offer-band b { font-weight: 600; }
+.offer-band__small { opacity: 0.85; font-size: var(--sc-t-sm); }
+.offer-band__btn { background: #FFFFFF; color: var(--sc-accent); white-space: nowrap; }
+.offer-band__btn:hover { background: color-mix(in oklab, #FFFFFF 88%, var(--sc-accent)); }
+.hero__aside { margin: var(--sc-4) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+@media (min-width: 900px) { .cases--three { grid-template-columns: repeat(3, 1fr); } .cases--three .case--svc:last-child:nth-child(odd) { grid-column: auto; } }
+.offer-terms { margin: var(--sc-3) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.offer-form .book__grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 600px) { .offer-form .book__grid { grid-template-columns: 1fr; } }
+@media (min-width: 700px) { .people__grid--2 { grid-template-columns: 1fr 1fr; } }

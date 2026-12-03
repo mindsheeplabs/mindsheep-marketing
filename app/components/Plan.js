@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
  *  - heading: default "How it works". Pass "" to omit the head.
  *  - sub: one line under the heading (desktop)
  *  - steps: [{ title, body, note? }]  body 30 words max; note is set bold after it
- *  - cta: { label, note } or null. Default: the assessment button, "That is step one".
+ *  - cta: { label, note, href? } or null; href defaults to /contact (the booking dialog). Default: the assessment button, "That is step one".
  *  - id: section id, default "how"
  *
  * <Plan steps={[{ title: "A free 30 minute AI marketing assessment", body: "We look at your ads, your website and your content." }]} />
@@ -82,7 +82,7 @@ export default function Plan({
         </ol>
         {cta ? (
           <div className="plan__cta">
-            <a className="btn btn--accent" href="/contact" data-book>
+            <a className="btn btn--accent" href={cta.href || "/contact"} data-book={cta.href ? undefined : true}>
               {cta.label}
             </a>
             {cta.note ? <span className="sc-label">{cta.note}</span> : null}

@@ -9,6 +9,7 @@ const BASE = "https://mindsheep.com.au";
 const ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/free-google-ads-month", priority: 0.95, changeFrequency: "monthly" },
   { path: "/services/smarter-google-ads", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/ai-search-visibility", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/ai-design-websites", priority: 0.9, changeFrequency: "monthly" },

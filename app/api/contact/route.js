@@ -153,7 +153,7 @@ function sourceLabel(meta) {
   return "direct";
 }
 
-function buildEmail({ name, email, business, budget, meta, server }) {
+function buildEmail({ name, email, business, budget, meta, server, offer, offerFields }) {
   const f = meta?.first || {};
   const s = meta?.session || {};
   const d = meta?.device || {};
@@ -164,6 +164,14 @@ function buildEmail({ name, email, business, budget, meta, server }) {
   <div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1F2A24;max-width:720px">
     <h2 style="margin:0 0 4px">New enquiry from mindsheep.com.au</h2>
     <p style="margin:0 0 14px;color:#5C6862">${esc(server.when.perth)} · source: <b>${esc(source)}</b> · ${esc(server.ua.device)}, ${esc(server.ua.browser)}, ${esc(server.ua.os)}${server.geo.city ? ` · ${esc(server.geo.city)}, ${esc(server.geo.region || "")} ${esc(server.geo.country || "")}` : ""}</p>
+
+    ${offer === "free-google-ads-month" ? section("Free Google Ads month", [
+      row("Business", offerFields?.business),
+      row("Website", offerFields?.website || "None given"),
+      row("Runs their ads now", offerFields?.runsAds),
+      row("Monthly ad spend", offerFields?.adSpend),
+      rowHtml("Phone", offerFields?.phone ? `<a href="tel:${esc(offerFields.phone)}">${esc(offerFields.phone)}</a>` : "Not given"),
+    ]) : ""}
 
     ${section("Lead", [
       row("Name", name),
@@ -273,7 +281,7 @@ function buildEmail({ name, email, business, budget, meta, server }) {
     <pre style="font-size:11px;white-space:pre-wrap;background:#F4F7F2;padding:10px;border-radius:6px">${esc(JSON.stringify({ name, email, budget, meta, server: { ip: server.ip, geo: server.geo, ua: server.ua, when: server.when } }, null, 2))}</pre>
   </div>`;
 
-  const subject = `New lead: ${name} (${source}${server.geo.city ? `, ${server.geo.city}` : ""})${server.ua.bot || meta?.honeypot ? " [check: bot?]" : ""}`;
+  const subject = `${offer === "free-google-ads-month" ? "FREE MONTH " : ""}New lead: ${name} (${source}${server.geo.city ? `, ${server.geo.city}` : ""})${server.ua.bot || meta?.honeypot ? " [check: bot?]" : ""}`;
   return { html, subject };
 }
 
@@ -282,7 +290,7 @@ function buildEmail({ name, email, business, budget, meta, server }) {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { name, email, business, budget, meta = {} } = body;
+    const { name, email, business, budget, meta = {}, offer, offerFields } = body;
 
     if (!name || !email || !business) {
       return Response.json({ error: "Name, email, and business description are required." }, { status: 400 });
@@ -304,10 +312,10 @@ export async function POST(req) {
       headers,
     };
 
-    const { html, subject } = buildEmail({ name, email, business, budget, meta, server });
+    const { html, subject } = buildEmail({ name, email, business, budget, meta, server, offer, offerFields });
 
     // A copy in the runtime log, so a lead survives even if email fails.
-    console.log("contact-lead", JSON.stringify({ name, email, budget, source: sourceLabel(meta), ip, geo: geoInfo, page: meta?.page, at: server.when.iso }));
+    console.log("contact-lead", JSON.stringify({ name, email, budget, offer, offerFields, source: sourceLabel(meta), ip, geo: geoInfo, page: meta?.page, at: server.when.iso }));
 
     const resend = getResend();
     if (!resend) {
