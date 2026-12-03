@@ -507,3 +507,19 @@ a.person__link:hover .person__go { color: var(--sc-accent); }
 .offer-form .book__grid { grid-template-columns: 1fr 1fr; }
 @media (max-width: 600px) { .offer-form .book__grid { grid-template-columns: 1fr; } }
 @media (min-width: 700px) { .people__grid--2 { grid-template-columns: 1fr 1fr; } }
+
+/* The hero must not wait for JavaScript (Dec 2026: the largest paint, the
+   hero headline, landed at 5.4 s because the reveal hid it until Reveal.js
+   ran). The hero fades up with CSS alone from first paint; its ticks tick
+   on load. Further down, Reveal.js still reveals on scroll. */
+@keyframes sc-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+.js .hero [data-stagger] > *, .js .hero [data-reveal]:not([data-stagger]) { opacity: 1; transform: none; transition: none; animation: sc-rise 620ms var(--sc-ease-out) both; }
+.js .hero [data-stagger] > :nth-child(2) { animation-delay: 90ms; }
+.js .hero [data-stagger] > :nth-child(3) { animation-delay: 180ms; }
+.js .hero [data-stagger] > :nth-child(4) { animation-delay: 270ms; }
+.js .hero .tick__box { animation: tick-box 260ms var(--sc-ease-out) var(--d, 0.8s) forwards; }
+.js .hero .tick__mark { animation: tick-mark 320ms var(--sc-ease-out) calc(var(--d, 0.8s) + 0.12s) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .js .hero [data-stagger] > *, .js .hero [data-reveal]:not([data-stagger]) { animation: none; }
+  .js .hero .tick__box, .js .hero .tick__mark { animation: none; }
+}
