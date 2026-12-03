@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroPhotos from "./HeroPhotos";
 import Topbar from "./Topbar";
 import Ticks from "./Ticks";
 import ServiceCard from "./ServiceCard";
@@ -215,22 +215,7 @@ function OfferBand() {
 }
 
 function Faces() {
-  return (
-    <figure className="hero__photo" data-reveal>
-      {FACES.map((f, i) => (
-        <Image
-          key={f.src}
-          className={`face face--${i + 1}`}
-          src={f.src}
-          alt={f.alt}
-          width={1024}
-          height={1280}
-          sizes="(min-width: 900px) 480px, 16px"
-          priority={i === 0}
-        />
-      ))}
-    </figure>
-  );
+  return <HeroPhotos photos={FACES.map((f) => ({ name: f.src.replace("/people/", "").replace(".webp", ""), alt: f.alt }))} />;
 }
 
 function OfferHero() {

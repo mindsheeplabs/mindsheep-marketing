@@ -58,7 +58,7 @@ export default function Close({
             </p>
           ))}
           <Link href="/" className="close__brand" aria-label="Mindsheep Marketing Australia home">
-            <Image className="mark mark--dark" src="/mindsheep-mark.svg" width={30} height={30} alt="" unoptimized />
+            <Image className="mark mark--dark" src="/mindsheep-mark.png" width={30} height={30} alt="" unoptimized />
             <span className="brand__text"><span className="brand__name">Mindsheep</span><span className="brand__word">Marketing Australia</span></span>
           </Link>
           <nav className="close__nav" aria-label="Site">
