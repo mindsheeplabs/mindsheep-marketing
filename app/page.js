@@ -12,7 +12,7 @@ const DEFAULT_METADATA = {
 export const metadata = metaFor("/", DEFAULT_METADATA);
 
 // Which homepage is live: "current", or "a" / "b" / "c" (see HomeView).
-const HOME_VARIANT = "current";
+const HOME_VARIANT = "a";
 
 export default function Home() {
   return <HomeView variant={HOME_VARIANT} />;
