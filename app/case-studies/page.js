@@ -117,20 +117,25 @@ const CASES = [
     client: "Tick Safe & The Mozzie Team",
     face: { src: "/clients/ticksafe.png", alt: "Tick Safe and The Mozzie Team logo.", w: 300, h: 300 },
     kicker: "Tick Safe & The Mozzie Team · Tick and mosquito control",
-    title: "Half the cost per enquiry",
+    title: "Back from a broken website, and growing",
     body:
-      "Tick Safe was spending across several campaigns and paying too much for each enquiry. In September we relaunched their Google Ads as one focused campaign, aimed at people searching to get rid of ticks.",
-    result: "Cost per enquiry down from $37 to $19, on less than half the ad spend.",
+      "A client of ours for years: we built their website and ran their ads. After a spell with another provider, the site had been changed in ways that sent their Google rankings into a slide. They came back, and we put it right.",
+    result: "Search clicks up from 275 a month to over 700. Visits from search back above where they were. Ads cost per enquiry halved.",
     challenge:
-      "Tick Safe had Google Ads running across several campaigns: tick control, mosquito control, pets, display and video. The money was spread thin, few people who saw the ads clicked them, and each enquiry cost too much.",
-    built:
-      "In September we relaunched the account around one focused search campaign for people looking to get rid of ticks, paused what wasn't paying its way, and set our own system to watch the account so drift is caught early.",
+      "When we narrowed our own focus to Perth, Tick Safe moved to another provider. Changes made to the site after that, including page addresses, hurt it in Google. Visits to the site fell by 44 percent over six months, and its average position in Google slid to around 28, the third page. Tick Safe was left without the help they needed, and came back to us.",
+    built: [
+      { name: "The site, repaired.", text: "We put right what had been changed and rebuilt the search setup around the pages and searches that bring them work." },
+      { name: "Search, rebuilt.", text: "Within a few months their average Google position moved from the third page to the first, and it has held there since." },
+      { name: "Google Ads, relaunched.", text: "In September 2026 we relaunched their ads as one focused campaign for people looking to get rid of ticks, with our own system watching the account." },
+    ],
     results: [
-      { value: "49%", label: "lower cost per enquiry, six months on six months" },
-      { value: "8.5%", label: "of people who saw the ads clicked them, up from 1.7%" },
-      { value: "56%", label: "less ad spend over the same six months" },
+      { value: "2.6x", label: "Google search clicks a month, from 275 at the low point to over 700" },
+      { value: "Page 1", label: "average Google position now about 9, up from about 28" },
+      { value: "109%", label: "of their earlier visits from search and other unpaid sources, six months on six months" },
+      { value: "49%", label: "lower cost per enquiry from Google Ads since the relaunch" },
     ],
   },
+
   {
     id: "progressive-car-sound",
     client: "Progressive Car Sound",
