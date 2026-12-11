@@ -20,6 +20,12 @@ td.addRule("summary", {
   filter: "summary",
   replacement: (content) => `\n\n**${content.trim()}**\n\n`,
 });
+// A link wrapped around a whole card (headings, paragraphs) reads as the card's
+// content followed by one plain link, not one long tangled link.
+td.addRule("blockLink", {
+  filter: (node) => node.nodeName === "A" && !!node.querySelector("h1,h2,h3,h4,h5,h6,p,div,ul,ol"),
+  replacement: (content, node) => `\n\n${content.trim()}\n\n[Read more](${node.getAttribute("href") || ""})\n\n`,
+});
 // A quote's attribution on its own line, under the quote.
 td.addRule("cite", {
   filter: "cite",
