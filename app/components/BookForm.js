@@ -171,7 +171,13 @@ export default function BookForm({
         <button className="btn btn--accent" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending" : button}
         </button>
-        <span className="book__note">{note}</span>
+        <span className="book__note">
+          {note} See our{" "}
+          <a className="u" href="/privacy" target="_blank" rel="noopener">
+            privacy policy
+          </a>
+          .
+        </span>
       </div>
     </form>
   );

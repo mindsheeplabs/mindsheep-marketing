@@ -70,7 +70,7 @@ export default function Close({
           </nav>
           <small>
             Part of the Mindsheep group. &copy; {new Date().getFullYear()} Mindsheep Marketing
-            Australia.
+            Australia. <Link href="/privacy">Privacy policy</Link> · <Link href="/terms">Terms</Link>
           </small>
         </div>
       </div>

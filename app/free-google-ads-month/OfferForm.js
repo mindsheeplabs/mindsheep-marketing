@@ -167,7 +167,17 @@ export default function OfferForm() {
         <button className="btn btn--accent" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending" : "Claim my free month"}
         </button>
-        <span className="book__note">You pay only your Google ad spend. No obligation.</span>
+        <span className="book__note">
+          You pay only your Google ad spend. No obligation. See the{" "}
+          <a className="u" href="/free-google-ads-month/terms" target="_blank" rel="noopener">
+            free month terms
+          </a>{" "}
+          and our{" "}
+          <a className="u" href="/privacy" target="_blank" rel="noopener">
+            privacy policy
+          </a>
+          .
+        </span>
       </div>
     </form>
   );
