@@ -265,7 +265,7 @@ a.u:hover { color: var(--sc-accent); }
 
 /* The green CTA card: a big white-ringed face and a white button. */
 .case--cta a { grid-template-columns: 1fr; background: var(--sc-accent); border-color: var(--sc-accent); color: #FFFFFF; align-items: center; }
-.case--cta .case__kicker, .case--cta .case__p { color: rgb(255 255 255 / 0.82); }
+.case--cta .case__kicker, .case--cta .case__p { color: #FFFFFF; }
 .case--cta .case__t { font-size: var(--sc-t-2xl); max-width: 16ch; }
 .case--cta .case__side { display: grid; justify-items: center; gap: var(--sc-4); }
 .case--cta .case__you { width: 11rem; height: 11rem; object-fit: cover; border-radius: 999px; border: 4px solid rgb(255 255 255 / 0.85); box-shadow: var(--sc-e2); }
@@ -498,7 +498,7 @@ a.person__link:hover .person__go { color: var(--sc-accent); }
 .offer-band__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sc-3) var(--sc-5); flex-wrap: wrap; padding-block: var(--sc-3); }
 .offer-band p { margin: 0; font-size: var(--sc-t-base); }
 .offer-band b { font-weight: 600; }
-.offer-band__small { opacity: 0.85; font-size: var(--sc-t-sm); }
+.offer-band__small { font-size: var(--sc-t-sm); }
 .offer-band__btn { background: #FFFFFF; color: var(--sc-accent); white-space: nowrap; }
 .offer-band__btn:hover { background: color-mix(in oklab, #FFFFFF 88%, var(--sc-accent)); }
 .hero__aside { margin: var(--sc-4) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
