@@ -23,7 +23,8 @@ export default function BookDialog() {
     function open() {
       if (dlg.open) return;
       dlg.showModal();
-      const first = dlg.querySelector("input");
+      // Skip the hidden honeypot (tabindex -1), so the cursor lands on Name.
+      const first = dlg.querySelector('input:not([tabindex="-1"])');
       if (first) setTimeout(() => first.focus(), 30);
     }
 
