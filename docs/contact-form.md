@@ -20,6 +20,14 @@ Email goes through Google's relay (`smtp-relay.gmail.com`, port 587, encrypted).
 There is no password: the relay must list this server's own address, and accepts
 senders only on our Workspace domains.
 
+The sender is `website@mindsheep.com.au`. It has no mailbox, so mail sent to it is refused;
+replies go to the person who enquired. Don't create a user with that name: it would
+become a sign-in.
+
+Cloudflare keeps old pages after a release, and they point to files the new version
+doesn't have. Clear its cache as soon as the new version is running, and check the
+plain addresses, not ones ending in `?v=`.
+
 ## After release
 
 1. The start-up log says `[contact] storage: ok; email: set`.
