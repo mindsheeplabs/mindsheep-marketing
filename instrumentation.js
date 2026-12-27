@@ -15,7 +15,15 @@ const HOSTS = ["mindsheep.com.au", "www.mindsheep.com.au"];
 const WAIT_MS = 20_000;
 
 export async function register() {
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    // Enquiries: checks storage, and retries any that weren't emailed.
+    const { startDelivery } = await import("./app/lib/contact/deliver");
+    await startDelivery();
+    clearCloudflareCache();
+  }
+}
+
+function clearCloudflareCache() {
   const token = process.env.CF_PURGE_TOKEN;
   const zone = process.env.CF_ZONE_ID;
   if (!token || !zone) return;

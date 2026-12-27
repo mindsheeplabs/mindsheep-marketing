@@ -55,10 +55,9 @@ export default function PrivacyPage() {
 
       <h2>Who else handles it</h2>
       <ul>
-        <li>Google (analytics and advertising)</li>
+        <li>Google (analytics, advertising, and our email, where form submissions arrive)</li>
         <li>Cloudflare (delivering and protecting the site)</li>
-        <li>Our hosting provider</li>
-        <li>Resend (delivers form submissions to our inbox)</li>
+        <li>Our hosting provider (including a saved copy of form submissions)</li>
         <li>ipwho.is (turns an IP address into an approximate location)</li>
       </ul>
       <p>Some of these are outside Australia.</p>
