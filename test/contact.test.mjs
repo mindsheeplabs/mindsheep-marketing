@@ -154,6 +154,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
     const s = await start({ relay: "refuse" });
     assert.equal((await s.post(good)).status, 200);
     await until(() => s.alerts().length === 1 && s.read("pending").alertedAt, "alert");
+    assert.equal(s.alerts()[0].body.priority, "normal");
     assert.equal(s.read("pending").lead[WORDS], good[WORDS]);
     assert.equal(s.files("sent").length, 0);
     noWords(s);
@@ -177,6 +178,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
       const s = await start(env);
       assert.equal((await s.post(good)).status, 200);
       await until(() => s.alerts().length === 1 && code.test(s.logs()), "alert and log line");
+      assert.equal(s.alerts()[0].body.priority, "normal");
       assert.equal(s.mails.length, 0);
       assert.equal(s.files("pending").length, 1);
       noWords(s);
@@ -193,6 +195,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
       const s = await start(env);
       assert.equal((await s.post(good)).status, 503);
       await until(() => s.alerts().length === 1 && s.logs().includes(code), "alert and log line");
+      assert.equal(s.alerts()[0].body.priority, "urgent");
       assert.equal(s.mails.length, 0);
       noWords(s);
       await s.stop();
@@ -204,6 +207,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
       const s = await start(env);
       assert.equal((await s.post(good)).status, 200);
       await until(() => s.alerts().length === 1, "alert");
+      assert.equal(s.alerts()[0].body.priority, "normal");
       assert.equal(s.mails.length, 0);
       assert.equal(s.files("pending").length, 1);
       await s.stop();
@@ -237,6 +241,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
     for (let i = 0; i < 25; i++) assert.equal((await s.post(good)).status, 200);
     assert.equal((await s.post(good)).status, 429);
     await until(() => s.alerts().length === 1 && s.files("sent").length === 30, "flood alert");
+    assert.equal(s.alerts()[0].body.priority, "urgent");
     noWords(s);
     await s.stop();
   });
