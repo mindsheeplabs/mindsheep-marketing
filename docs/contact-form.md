@@ -1,0 +1,42 @@
+# Enquiry forms: how they work and how to release them
+
+An enquiry is saved to disk, then the visitor sees thanks, then it is emailed.
+If it can't be saved, the visitor is told it did not send. If the email fails it
+is retried (5 minutes, doubling to 6 hours) and an alert is raised, when alerts
+are set up. Logs and alerts never contain what a visitor typed.
+
+## Set up in Dokploy before release
+
+1. A named volume mounted at `/data/contact`. Without it the forms refuse enquiries.
+2. Environment settings:
+
+| Name | What it is |
+| --- | --- |
+| `CONTACT_FROM` | The sender: a plain address on mindsheep.com.au that is nobody's sign-in |
+| `CONTACT_TO` | Who gets the enquiries, comma-separated |
+| `CONTACT_ALERT_URL`, `CONTACT_ALERT_KEY` | Optional. The alert address and its own key |
+
+Email goes through Google's relay (`smtp-relay.gmail.com`, port 587, encrypted).
+There is no password: the relay must list this server's own address, and accepts
+senders only on our Workspace domains.
+
+## After release
+
+1. The start-up log says `[contact] storage: ok; email: set`.
+2. Send one test enquiry. It arrives, not in spam, with SPF, DKIM and DMARC passing.
+3. Redeploy, and check the saved file is still there.
+4. Clear Cloudflare's cache for the site.
+5. After about a quiet week, remove `RESEND_API_KEY` from the app and revoke that key.
+
+## Where enquiries are
+
+`pending/` holds enquiries not emailed yet; they are never deleted. `sent/` holds
+emailed ones, deleted after 729 days, because the privacy page says up to 2 years. The forms
+refuse enquiries at 5,000 stored; an alert is raised from 4,000. The volume has no
+backup: the email is the second copy.
+
+Before moving server: check `pending/` is empty or copy it across, and check the
+relay lists the new server. To go back, redeploy the previous release while its
+`RESEND_API_KEY` is still set; first check `pending/` is empty.
+
+Tests: `npm run build && npm run test:contact`. Nothing leaves the computer.
