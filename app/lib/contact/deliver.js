@@ -95,8 +95,8 @@ async function sendEmail(m) {
   }
 }
 
-/** These turn visitors away, so they ring the owner's phone like an alarm, day or night. */
-const ALARMS = new Set(["save", "storage", "flood"]);
+/** Real faults that lose enquiries, so they ring the owner's phone like an alarm, day or night. */
+const ALARMS = new Set(["save", "storage"]);
 
 /** One alert to the owner. Never includes anything a visitor wrote. */
 async function alertOwner(kind, title, body, gapMs = ALARMS.has(kind) ? ALARM_GAP_MS : ALERT_GAP_MS) {
@@ -132,11 +132,13 @@ export async function alertSaveFailed(code) {
   );
 }
 
+/** Not an alarm: a stranger could set it off on purpose, at night too. */
 export async function alertFlood() {
   await alertOwner(
     "flood",
     `${SITE}: contact form is over its hourly limit`,
     "More than 30 messages in an hour. New ones are being refused, and told so, until it drops.",
+    ALARM_GAP_MS,
   );
 }
 

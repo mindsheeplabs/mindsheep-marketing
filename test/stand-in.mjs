@@ -1,7 +1,7 @@
 // Loaded before the server in tests, so nothing leaves the computer: mail for
 // Google's relay goes to a local server, alerts to a file, and location
 // lookups get a fixed answer.
-import { appendFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import dns from "node:dns";
 import net from "node:net";
 
@@ -15,6 +15,11 @@ net.Socket.prototype.connect = function (...args) {
   else if (o?.port === 587) Object.assign(o, { port: Number(process.env.STANDIN_SMTP_PORT), host: "127.0.0.1" });
   return connect.apply(this, args);
 };
+
+// Tests can move the server's clock forward by writing a number of hours to this file.
+const now = Date.now;
+const clock = `${process.env.STANDIN_LOG}.hours`;
+Date.now = () => now() + (existsSync(clock) ? Number(readFileSync(clock, "utf8")) * 3_600_000 : 0);
 
 const real = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
