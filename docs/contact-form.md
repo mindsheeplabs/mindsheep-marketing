@@ -5,6 +5,11 @@ If it can't be saved, the visitor is told it did not send. If the email fails it
 is retried (5 minutes, doubling to 6 hours) and an alert is raised, when alerts
 are set up. Logs and alerts never contain what a visitor typed.
 
+Alerts go to the Hub. Only a fault that stops enquiries being saved rings like an alarm,
+at most every 3 hours. A failed email sends a normal alert, because that enquiry is saved.
+Going over the hourly limit also sends a normal alert, at most every 3 hours, because a
+stranger could cause it on purpose.
+
 ## Set up in Dokploy before release
 
 1. A named volume mounted at `/data/contact`. Without it the forms refuse enquiries.
@@ -14,7 +19,7 @@ are set up. Logs and alerts never contain what a visitor typed.
 | --- | --- |
 | `CONTACT_FROM` | The sender: a plain address on mindsheep.com.au that is nobody's sign-in |
 | `CONTACT_TO` | Who gets the enquiries, comma-separated |
-| `CONTACT_ALERT_URL`, `CONTACT_ALERT_KEY` | Optional. The alert address and its own key |
+| `CONTACT_ALERT_URL`, `CONTACT_ALERT_KEY` | The Hub's address (`https://hub.mindsheeplabs.com/v1/notify`), and this site's own key, made in the Hub's Systems tab with only "post items and notifications" |
 
 Email goes through Google's relay (`smtp-relay.gmail.com`, port 587, encrypted).
 There is no password: the relay must list this server's own address, and accepts

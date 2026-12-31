@@ -76,6 +76,7 @@ async function start({ relay: mode = "ok", ...env } = {}, dir = mkdtempSync(path
   await until(() => logs.includes("Ready"), "server start").catch((e) => { throw new Error(`${e.message}\n${logs}`); });
   const files = (f) => (existsSync(path.join(data, f)) ? readdirSync(path.join(data, f)) : []);
   return {
+    clock: (hours) => writeFileSync(`${callsFile}.hours`, String(hours)),
     dir, data, files, mails: smtp.mails, logs: () => logs,
     read: (f) => JSON.parse(readFileSync(path.join(data, f, files(f)[0]), "utf8")),
     alerts: () => (existsSync(callsFile) ? readFileSync(callsFile, "utf8").trim().split("\n").map((l) => JSON.parse(l)) : []),
@@ -154,6 +155,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
     const s = await start({ relay: "refuse" });
     assert.equal((await s.post(good)).status, 200);
     await until(() => s.alerts().length === 1 && s.read("pending").alertedAt, "alert");
+    assert.equal(s.alerts()[0].body.priority, "normal");
     assert.equal(s.read("pending").lead[WORDS], good[WORDS]);
     assert.equal(s.files("sent").length, 0);
     noWords(s);
@@ -177,6 +179,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
       const s = await start(env);
       assert.equal((await s.post(good)).status, 200);
       await until(() => s.alerts().length === 1 && code.test(s.logs()), "alert and log line");
+      assert.equal(s.alerts()[0].body.priority, "normal");
       assert.equal(s.mails.length, 0);
       assert.equal(s.files("pending").length, 1);
       noWords(s);
@@ -193,6 +196,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
       const s = await start(env);
       assert.equal((await s.post(good)).status, 503);
       await until(() => s.alerts().length === 1 && s.logs().includes(code), "alert and log line");
+      assert.equal(s.alerts()[0].body.priority, "urgent");
       assert.equal(s.mails.length, 0);
       noWords(s);
       await s.stop();
@@ -204,6 +208,7 @@ describe("enquiry forms", { concurrency: 3 }, () => {
       const s = await start(env);
       assert.equal((await s.post(good)).status, 200);
       await until(() => s.alerts().length === 1, "alert");
+      assert.equal(s.alerts()[0].body.priority, "normal");
       assert.equal(s.mails.length, 0);
       assert.equal(s.files("pending").length, 1);
       await s.stop();
@@ -237,7 +242,16 @@ describe("enquiry forms", { concurrency: 3 }, () => {
     for (let i = 0; i < 25; i++) assert.equal((await s.post(good)).status, 200);
     assert.equal((await s.post(good)).status, 429);
     await until(() => s.alerts().length === 1 && s.files("sent").length === 30, "flood alert");
+    assert.equal(s.alerts()[0].body.priority, "normal");
     noWords(s);
+    // Floods again: no second alert within three hours, one after that.
+    for (const [hours, alerts] of [[2, 1], [5, 2]]) {
+      s.clock(hours);
+      for (let i = 0; i < 30; i++) assert.equal((await s.post(good)).status, 200);
+      assert.equal((await s.post(good)).status, 429);
+      await new Promise((r) => setTimeout(r, 500));
+      assert.equal(s.alerts().length, alerts);
+    }
     await s.stop();
   });
 

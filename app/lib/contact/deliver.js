@@ -19,6 +19,7 @@ import {
 const TIMEOUT_MS = 10_000;
 const SWEEP_MS = 5 * 60_000;
 const ALERT_GAP_MS = 15 * 60_000;
+const ALARM_GAP_MS = 3 * 3_600_000;
 const DAY_MS = 86_400_000;
 const NEARLY_FULL = 0.8 * MAX_STORED;
 
@@ -94,8 +95,11 @@ async function sendEmail(m) {
   }
 }
 
+/** Real faults that lose enquiries, so they ring the owner's phone like an alarm, day or night. */
+const ALARMS = new Set(["save", "storage"]);
+
 /** One alert to the owner. Never includes anything a visitor wrote. */
-async function alertOwner(kind, title, body, gapMs = ALERT_GAP_MS) {
+async function alertOwner(kind, title, body, gapMs = ALARMS.has(kind) ? ALARM_GAP_MS : ALERT_GAP_MS) {
   if (Date.now() - (state.lastAlert[kind] ?? 0) < gapMs) return false;
   const url = process.env.CONTACT_ALERT_URL;
   const key = process.env.CONTACT_ALERT_KEY;
@@ -108,7 +112,7 @@ async function alertOwner(kind, title, body, gapMs = ALERT_GAP_MS) {
     const res = await fetch(url, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ title, body, priority: "urgent" }),
+      body: JSON.stringify({ title, body, priority: ALARMS.has(kind) ? "urgent" : "normal" }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) throw new Error(`alert_http_${res.status}`);
@@ -128,11 +132,13 @@ export async function alertSaveFailed(code) {
   );
 }
 
+/** Not an alarm: a stranger could set it off on purpose, at night too. */
 export async function alertFlood() {
   await alertOwner(
     "flood",
     `${SITE}: contact form is over its hourly limit`,
     "More than 30 messages in an hour. New ones are being refused, and told so, until it drops.",
+    ALARM_GAP_MS,
   );
 }
 
